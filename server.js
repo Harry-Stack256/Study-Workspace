@@ -45,20 +45,25 @@ app.get('/',(req,res)=>{
   console.log(requestObject);
 })
 
-app.post('/api/upload', upload.single('file'), (req, res) => {
+app.post('/api/upload', upload.single('file'), async (req, res) => {
   const {Topic, Folder,File} = req.body;
   res.send('File uploaded successfully');
   if(isNil(Topic)||isNil(Folder)||isNil(File)){
   res.status(400).json({error:"Missing feilds"})
  }
-const fileTypeasAString = classify(File)
+const kind = await classify(File);
+if (kind === "unknown" || kind === "other") {
+  fs.unlinkSync(req.file.path);                    // delete the rejected upload
+  return res.status(400).json({ error: "Unsupported file type" });
+}
 
 });
-app.post('/api/upload-video', uploadVideo.single('video'), (req, res) => {
+app.post('/api/upload-video', uploadVideo.single('video'), async (req, res) => {
  const {Topic, Folder,Video} = req.body;
  if(isNil(Topic)||isNil(Folder)||isNil(Video)){
   res.status(400).json({error:"Missing feilds"})
  }
+ const kind = await classify(Video);
  if (kind === "unknown" || kind === "other") {
   fs.unlinkSync(req.file.path);                    // delete the rejected upload
   return res.status(400).json({ error: "Unsupported file type" });
