@@ -1,2 +1,5 @@
 https://jojoscode.com/a-guide-on-ecmascript-2015-onwards/
 
+ if(isNil(topic)||isNil(folder)||isNil(file)){
+  res.status(400).json({error:"Missing feilds"})
+ }

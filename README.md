@@ -136,5 +136,8 @@ Not built yet:
 npm install
 npm start
 ```
+# Libraries Used 
+https://www.npmjs.com/package/file-type
+
 
 Optionally set a token first, for example `UPLOAD_TOKEN=mysecret npm start`. To stop the server, press Ctrl + C.

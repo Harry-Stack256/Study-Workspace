@@ -7,11 +7,14 @@
   "name": "photoapp",
   "version": "1.0.0",
   "description": "",
-  "main": "server.js",
+  "main": "src/server.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "server": "node server.js"
+    "server": "node src/server.ts"
   },
   "keywords": [],
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@types/multer": "^2.3.0"
+  }
 }
