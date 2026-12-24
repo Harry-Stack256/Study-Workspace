@@ -124,11 +124,6 @@ Not built yet:
 - The `rel=0` player option limits end-of-video suggestions but does not remove them. A custom "next in queue" button helps.
 - Real documents cannot be edited in the browser without extra work, so notes and docs are Markdown, and PDFs and videos are view-only.
 
-## Open questions
-
-- Should topics and folders also exist as real folders on disk, or only in the JSON?
-- Is there one workspace, or several, each with its own topics?
-- Who builds the frontend: this project's owner, or a collaborator working from the API contract?
 
 ## Running the server
 
