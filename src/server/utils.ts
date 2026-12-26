@@ -10,8 +10,7 @@ import { fileTypeFromFile } from 'file-type';
 
 export type FileKind = 'image' | 'video' | 'audio' | 'document' | 'text' | 'other' | 'unknown';
 
-export function isNil(value: unknown): boolean {
-  return value == null;}
+
 
 const TEXT_EXTENSIONS = new Set([
   '.txt', '.csv', '.tsv', '.json', '.md', '.log', '.xml', '.yaml', '.yml',
@@ -43,7 +42,7 @@ export async function classify(filePath: string): Promise<FileKind> {
     if (type.mime.startsWith('video/')) return 'video';
     if (type.mime.startsWith('audio/')) return 'audio';
     if (DOCUMENT_EXTENSIONS.has(type.ext)) return 'document';
-    if (type.ext === 'xml' && TEXT_EXTENSIONS.has(ext)) return 'text';
+    if (type.ext === 'xml' ||TEXT_EXTENSIONS.has(ext)) return 'text';
     if (type.ext !== 'cfb') return 'other';
   }
 
