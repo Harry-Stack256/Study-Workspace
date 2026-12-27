@@ -1,7 +1,6 @@
 import express, { type Request, type Response } from 'express';
 import multer from 'multer';
 import fs from 'node:fs';
-
 import * as Utils from './utils.ts';
 
 const app = express();
@@ -11,11 +10,12 @@ const PORT = Number(process.env.PORT) || 3000;
 
 function createUpload(folder: string) {
   fs.mkdirSync(folder, { recursive: true });
-
+  
   return multer({
+    
     storage: multer.diskStorage({
       destination: folder,
-      filename: (_req, file, cb) => cb(null, file.originalname),
+      filename: (_req, file, cb) => cb(null, `${Utils.generateTypedUUID()}${file.originalname}`),
     }),
   });
 }
@@ -26,10 +26,10 @@ interface UploadBody {
 }
 
 async function handleUpload(req: Request, res: Response): Promise<void> {
-  const requestTopic = req.body.topic;
+ 
   const { topic, folder }: UploadBody = req.body ?? {};
   const file = req.file?.path;
-  console.log(requestTopic);
+ 
   console.log('Received upload:', { topic, folder, file });
  
   

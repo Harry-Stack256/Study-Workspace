@@ -2,10 +2,10 @@
 
 
 
-import { open, readFile } from 'node:fs/promises';
+import { open,readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileTypeFromFile } from 'file-type';
-
+import randomUUID from 'crypto';
 
 
 export type FileKind = 'image' | 'video' | 'audio' | 'document' | 'text' | 'other' | 'unknown';
@@ -21,10 +21,16 @@ const OLD_OFFICE_EXTENSIONS = new Set(['.doc', '.xls', '.ppt']);
 const DOCUMENT_EXTENSIONS = new Set([
   'pdf', 'docx', 'xlsx', 'pptx', 'odt', 'ods', 'odp', 'rtf', 'epub',
 ]);
+type UUID = `${string}-${string}-${string}-${string}-${string}`;
+
+export function generateTypedUUID(): UUID {
+  return crypto.randomUUID();
+}
 
 async function readStart(filePath: string, length = 8192): Promise<Buffer> {
   const handle = await open(filePath, 'r');
   try {
+    //this is a way to allocate a buffer of a specific length
     const buffer = Buffer.alloc(length);
     const { bytesRead } = await handle.read(buffer, 0, length, 0);
     return buffer.subarray(0, bytesRead);
