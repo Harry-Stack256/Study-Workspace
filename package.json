@@ -9,12 +9,16 @@
   "description": "",
   "main": "src/server.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "server": "node src/server.ts"
+    "test": "vitest run",
+    "server": "node src/server/server.ts",
+    "testServer": "node src/test/testServer.ts",
+    "testUtils": "node src/test/testUtils.ts"
   },
   "keywords": [],
   "type": "module",
   "devDependencies": {
-    "@types/multer": "^2.3.0"
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "vitest": "^5.1.2"
   }
 }
