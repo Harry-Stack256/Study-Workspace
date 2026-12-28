@@ -39,6 +39,17 @@ export function generateTypedUUID(): UUID {
     await handle.close();
   }
 }
+ export function looksLikeText(bytes: Buffer): boolean {
+  if (bytes.includes(0)) return false;
+  try {
+    // fatal: throw on invalid UTF-8
+    // stream: allow a character cut off at the end of the sample
+    new TextDecoder('utf-8', { fatal: true }).decode(bytes, { stream: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export async function classify(filePath: string): Promise<FileKind> {
   const ext = path.extname(filePath).toLowerCase();
@@ -49,7 +60,7 @@ export async function classify(filePath: string): Promise<FileKind> {
     if (type.mime.startsWith('video/')) return 'video';
     if (type.mime.startsWith('audio/')) return 'audio';
     if (DOCUMENT_EXTENSIONS.has(type.ext)) return 'document';
-    if (type.ext === 'xml' ||TEXT_EXTENSIONS.has(ext)) return 'text';
+    if (type.mime.startsWith('text/')) return 'text';
     if (type.ext !== 'cfb') return 'other';
   }
 
@@ -62,7 +73,7 @@ export async function classify(filePath: string): Promise<FileKind> {
   }
 
   // Plain text shouldn't contain null bytes
-  if (!TEXT_EXTENSIONS.has(ext) || start.includes(0)) return 'unknown';
+ if (!looksLikeText(start)) return 'unknown';
 
   if (ext === '.json') {
     try {

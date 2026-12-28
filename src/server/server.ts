@@ -41,12 +41,7 @@ async function handleUpload(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const kind = await Utils.classify(file);
-  if (kind === 'unknown') {
-    fs.unlinkSync(file);
-    res.status(400).json({ error: 'Unsupported file type' });
-    return;
-  }
+  
 
   res.send('Uploaded successfully');
 }

@@ -100,13 +100,8 @@ Not built yet:
 - Library-only search
 
 ## Build order
-
-1. Library data and the `/add` route with find-or-create topics and folders.
-2. A tree sidebar to browse topics and folders.
-3. One workspace screen: video or PDF on one side, Markdown notes on the other.
-4. The to-watch queue, showing one item at a time.
-5. Library search.
-6. Later: accounts, synced notes, and any public search, probably with caps to stay inside API quotas.
+1. Build the server that allow you to upload the files you want to add to yor workspace. As well as 
+the topic that this resoruces covers as well as the folder this resource will belong to
 
 ## Notes on scope
 
