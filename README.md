@@ -77,21 +77,11 @@ Every "does it exist?" step is the same find-or-create operation, so one helper 
 - **Backend:** Node.js with Express, written as ES modules (`"type": "module"`).
 - **Uploads:** `multer` with disk storage, random file names, a file-size limit, and a file-type filter.
 - **Validation:** `mimetype` check for a first pass, the `file-type` package for real content detection, and the built-in `URL` class for links.
-- **Storage:** a local `uploads/` folder for files and a `content.json` file for the library.
+
 - **Frontend:** React (planned, partly as a learning project). A simple split layout is enough to start: sidebar, viewer, notes.
-- **Access:** run on a personal computer and reach it from a phone on the same Wi-Fi, or anywhere through Tailscale. A shared token (`UPLOAD_TOKEN`) protects the add route.
+
 
 ## Planned API
-
-```
-GET  /tree                 topics, folders, and items
-POST /add                  add a file or link (topic, folder, file or url)
-GET  /files/:name          serve an uploaded file
-GET  /notes/:folderId      read Markdown notes for a folder
-PUT  /notes/:folderId      save Markdown notes for a folder
-```
-Just ideas right now might change these later and currently the endpoints are called 
-somthing else entirely so theses are just conceptual endpoints 
 
 ## Status
 
@@ -110,13 +100,8 @@ Not built yet:
 - Library-only search
 
 ## Build order
-
-1. Library data and the `/add` route with find-or-create topics and folders.
-2. A tree sidebar to browse topics and folders.
-3. One workspace screen: video or PDF on one side, Markdown notes on the other.
-4. The to-watch queue, showing one item at a time.
-5. Library search.
-6. Later: accounts, synced notes, and any public search, probably with caps to stay inside API quotas.
+1. Build the server that allow you to upload the files you want to add to yor workspace. As well as 
+the topic that this resoruces covers as well as the folder this resource will belong to
 
 ## Notes on scope
 

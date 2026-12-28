@@ -26,12 +26,7 @@ type UUID = `${string}-${string}-${string}-${string}-${string}`;
 export function generateTypedUUID(): UUID {
   return crypto.randomUUID();
 }
-export async function writeNullByteFile(filePath: string): Promise<void> {
-  const handle = await open(filePath, 'w');
-  const buf = Buffer.alloc(1, 0); // Create a buffer with a single null byte
-  await handle.write(buf);
- await handle.close();
-}
+
 
  export async function readStart(filePath: string, length = 8192): Promise<Buffer> {
   const handle = await open(filePath, 'r');
@@ -44,6 +39,17 @@ export async function writeNullByteFile(filePath: string): Promise<void> {
     await handle.close();
   }
 }
+ export function looksLikeText(bytes: Buffer): boolean {
+  if (bytes.includes(0)) return false;
+  try {
+    // fatal: throw on invalid UTF-8
+    // stream: allow a character cut off at the end of the sample
+    new TextDecoder('utf-8', { fatal: true }).decode(bytes, { stream: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export async function classify(filePath: string): Promise<FileKind> {
   const ext = path.extname(filePath).toLowerCase();
@@ -54,7 +60,7 @@ export async function classify(filePath: string): Promise<FileKind> {
     if (type.mime.startsWith('video/')) return 'video';
     if (type.mime.startsWith('audio/')) return 'audio';
     if (DOCUMENT_EXTENSIONS.has(type.ext)) return 'document';
-    if (type.ext === 'xml' ||TEXT_EXTENSIONS.has(ext)) return 'text';
+    if (type.mime.startsWith('text/')) return 'text';
     if (type.ext !== 'cfb') return 'other';
   }
 
@@ -67,7 +73,7 @@ export async function classify(filePath: string): Promise<FileKind> {
   }
 
   // Plain text shouldn't contain null bytes
-  if (!TEXT_EXTENSIONS.has(ext) || start.includes(0)) return 'unknown';
+ if (!looksLikeText(start)) return 'unknown';
 
   if (ext === '.json') {
     try {

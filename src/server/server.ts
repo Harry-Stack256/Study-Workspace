@@ -16,7 +16,9 @@ function createUpload(folder: string) {
     storage: multer.diskStorage({
       destination: folder,
       filename: (_req, file, cb) => cb(null, `${Utils.generateTypedUUID()}${file.originalname}`),
+
     }),
+    limits: { files: 50, fileSize: 100 * 1024 * 1024 }
   });
 }
 
@@ -39,12 +41,7 @@ async function handleUpload(req: Request, res: Response): Promise<void> {
     return;
   }
 
-  const kind = await Utils.classify(file);
-  if (kind === 'unknown') {
-    fs.unlinkSync(file);
-    res.status(400).json({ error: 'Unsupported file type' });
-    return;
-  }
+  
 
   res.send('Uploaded successfully');
 }
@@ -53,7 +50,7 @@ app.get('/', (_req, res) => {
   res.send('Hello World');
 });
 
-app.post('/api/upload', createUpload('File-Uploads').single('file'), handleUpload);
+app.post('/api/upload', createUpload('File-Uploads').array('file'), handleUpload);
 
 
 app.listen(PORT, '0.0.0.0', () => {
