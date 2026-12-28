@@ -26,12 +26,7 @@ type UUID = `${string}-${string}-${string}-${string}-${string}`;
 export function generateTypedUUID(): UUID {
   return crypto.randomUUID();
 }
-export async function writeNullByteFile(filePath: string): Promise<void> {
-  const handle = await open(filePath, 'w');
-  const buf = Buffer.alloc(1, 0); // Create a buffer with a single null byte
-  await handle.write(buf);
- await handle.close();
-}
+
 
  export async function readStart(filePath: string, length = 8192): Promise<Buffer> {
   const handle = await open(filePath, 'r');

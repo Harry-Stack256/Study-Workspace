@@ -77,21 +77,11 @@ Every "does it exist?" step is the same find-or-create operation, so one helper 
 - **Backend:** Node.js with Express, written as ES modules (`"type": "module"`).
 - **Uploads:** `multer` with disk storage, random file names, a file-size limit, and a file-type filter.
 - **Validation:** `mimetype` check for a first pass, the `file-type` package for real content detection, and the built-in `URL` class for links.
-- **Storage:** a local `uploads/` folder for files and a `content.json` file for the library.
+
 - **Frontend:** React (planned, partly as a learning project). A simple split layout is enough to start: sidebar, viewer, notes.
-- **Access:** run on a personal computer and reach it from a phone on the same Wi-Fi, or anywhere through Tailscale. A shared token (`UPLOAD_TOKEN`) protects the add route.
+
 
 ## Planned API
-
-```
-GET  /tree                 topics, folders, and items
-POST /add                  add a file or link (topic, folder, file or url)
-GET  /files/:name          serve an uploaded file
-GET  /notes/:folderId      read Markdown notes for a folder
-PUT  /notes/:folderId      save Markdown notes for a folder
-```
-Just ideas right now might change these later and currently the endpoints are called 
-somthing else entirely so theses are just conceptual endpoints 
 
 ## Status
 
