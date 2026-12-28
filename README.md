@@ -100,8 +100,8 @@ Not built yet:
 - Library-only search
 
 ## Build order
-1. Build the server that allow you to upload the files you want to add to yor workspace. As well as 
-the topic that this resoruces covers as well as the folder this resource will belong to
+1. Build the server that allows the client  to upload the files they want to add to their workspace. As well as 
+the topic that their resource covers as well as the folder this resource will belong to.
 
 ## Notes on scope
 
