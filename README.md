@@ -79,8 +79,7 @@ Every "does it exist?" step is the same find-or-create operation, so one helper 
 - **Validation:** `mimetype` check for a first pass, the `file-type` package for real content detection, and the built-in `URL` class for links.
 
 - **Frontend:** React (planned, partly as a learning project). A simple split layout is enough to start: sidebar, viewer, notes.
-- ### Needed Structure For Form on the frontend 
-- 
+- Needed Structure For Form on the frontend
 ```html
 <form action="/profile" method="post" enctype="multipart/form-data">
   <input type="file" name="avatar" />
