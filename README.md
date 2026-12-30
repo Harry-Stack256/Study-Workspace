@@ -1,4 +1,4 @@
-# Study Workspace (working title)
+# Study Workspace (Your Media)
 
 A controlled, distraction-free place to study. You decide what goes in, it stays organized by topic, and you can watch a video, read a document, and take notes on one screen without juggling tabs or getting pulled into a feed.
 
